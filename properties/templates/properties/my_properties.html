@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Properties</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            margin: 0;
+        }
+
+        header {
+            background: #1e3a5f;
+            color: white;
+            padding: 20px 50px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .add-btn {
+            background: #1e3a5f;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .no-image {
+            height: 190px;
+            background: #ddd;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .price {
+            color: #1e3a5f;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .actions {
+            margin-top: 15px;
+        }
+
+        .actions a {
+            display: inline-block;
+            padding: 8px 12px;
+            margin-right: 5px;
+
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        .view {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        .edit {
+            background: #f39c12;
+            color: white;
+        }
+
+        .delete {
+            background: #c0392b;
+            color: white;
+        }
+
+        .empty {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>🏠 Real Estate</h1>
+
+</header>
+
+<div class="container">
+
+    <div class="top">
+
+        <h2>
+            My Properties
+        </h2>
+
+        <a
+            href="{% url 'add_property' %}"
+            class="add-btn"
+        >
+            ➕ Add Property
+        </a>
+
+    </div>
+
+
+    {% if properties %}
+
+        <div class="grid">
+
+            {% for property in properties %}
+
+                <div class="card">
+
+                    {% if property.image %}
+
+                        <img
+                            src="{{ property.image.url }}"
+                            alt="{{ property.name }}"
+                        >
+
+                    {% else %}
+
+                        <div class="no-image">
+                            No Image Available
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="content">
+
+                        <h3>
+                            {{ property.name }}
+                        </h3>
+
+                        <p>
+                            📍 {{ property.location }}
+                        </p>
+
+                        <p class="price">
+                            ₹ {{ property.price }}
+                        </p>
+
+                        <div class="actions">
+
+                            <a
+                                href="{% url 'property_detail' property.id %}"
+                                class="view"
+                            >
+                                View
+                            </a>
+
+                            <a
+                                href="{% url 'edit_property' property.id %}"
+                                class="edit"
+                            >
+                                Edit
+                            </a>
+
+                            <a
+                                href="{% url 'delete_property' property.id %}"
+                                class="delete"
+                                onclick="return confirm('Delete this property?');"
+                            >
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>
+                No Properties Yet
+            </h2>
+
+            <p>
+                Add your first property to start listing.
+            </p>
+
+            <br>
+
+            <a
+                href="{% url 'add_property' %}"
+                class="add-btn"
+            >
+                ➕ Add Property
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

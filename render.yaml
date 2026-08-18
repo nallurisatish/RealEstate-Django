@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: realestate
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn realState.wsgi:application"

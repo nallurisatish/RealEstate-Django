@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Owner</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            margin: 0;
+        }
+
+        header {
+            background: #1e3a5f;
+            color: white;
+            padding: 20px 50px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow:
+                0 3px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #1e3a5f;
+        }
+
+        .property-name {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 13px;
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #162c47;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #1e3a5f;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>🏠 Real Estate</h1>
+
+</header>
+
+<div class="container">
+
+    <a
+        href="{% url 'property_detail' property.id %}"
+        class="back"
+    >
+        ← Back to Property
+    </a>
+
+    <div class="form-container">
+
+        <h2>Contact Owner</h2>
+
+        <p class="property-name">
+            Property: <strong>{{ property.name }}</strong>
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>
+                Name
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                value="{{ user.get_full_name }}"
+                required
+            >
+
+            <label>
+                Email
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                value="{{ user.email }}"
+                required
+            >
+
+            <label>
+                Phone Number
+            </label>
+
+            <input
+                type="tel"
+                name="phone"
+                maxlength="15"
+                required
+            >
+
+            <label>
+                Message
+            </label>
+
+            <textarea
+                name="message"
+                placeholder="I am interested in this property..."
+                required
+            ></textarea>
+
+            <button type="submit">
+                📩 Send Inquiry
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

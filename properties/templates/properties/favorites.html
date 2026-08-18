@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Favorites</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+        }
+
+        header {
+            background: #1e3a5f;
+            color: white;
+            padding: 20px 50px;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .back {
+            color: #1e3a5f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        h2 {
+            margin: 25px 0;
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .no-image {
+            height: 200px;
+            background: #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .content h3 {
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #1e3a5f;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: #1e3a5f;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .empty {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>❤️ My Favorite Properties</h1>
+</header>
+
+<div class="container">
+
+    <a href="{% url 'home' %}" class="back">
+        ← Back to Properties
+    </a>
+
+    <h2>
+        Saved Properties
+    </h2>
+
+    {% if favorite_objects %}
+
+        <div class="property-grid">
+
+            {% for favorite in favorite_objects %}
+
+                <div class="card">
+
+                    {% if favorite.property.image %}
+
+                        <img
+                            src="{{ favorite.property.image.url }}"
+                            alt="{{ favorite.property.name }}"
+                            class="property-image"
+                        >
+
+                    {% else %}
+
+                        <div class="no-image">
+                            No Image Available
+                        </div>
+
+                    {% endif %}
+
+                    <div class="content">
+
+                        <h3>
+                            {{ favorite.property.name }}
+                        </h3>
+
+                        <p>
+                            📍 {{ favorite.property.location }}
+                        </p>
+
+                        <p class="price">
+                            ₹ {{ favorite.property.price }}
+                        </p>
+
+                        <a
+                            href="{% url 'property_detail' favorite.property.id %}"
+                            class="view-btn"
+                        >
+                            View Property
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>
+                No Favorite Properties
+            </h2>
+
+            <p>
+                You haven't saved any properties yet.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Real Estate</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #333;
+        }
+
+        header {
+            background: #1e3a5f;
+            color: white;
+            padding: 18px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .welcome {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .admin-btn {
+            background: white;
+            color: #1e3a5f !important;
+            padding: 9px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(280px, 1fr)
+            );
+            gap: 25px;
+        }
+
+        .property-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .no-image {
+            width: 100%;
+            height: 200px;
+            background: #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #666;
+        }
+
+        .property-info {
+            padding: 20px;
+        }
+
+        .property-info h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .location {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #1e3a5f;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .details {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #1e3a5f;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-right: 5px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        /* SEARCH FORM */
+
+        .search-form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .search-form input,
+        .search-form select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 15px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .search-form button {
+            padding: 12px 25px;
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .search-form button:hover {
+            background: #162c47;
+        }
+
+        .reset-btn {
+            padding: 12px 20px;
+            background: #ddd;
+            color: #333;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 18px 20px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .container {
+                width: 95%;
+                margin: 25px auto;
+            }
+
+            .title h2 {
+                font-size: 26px;
+            }
+
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-form input,
+            .search-form select,
+            .search-form button,
+            .reset-btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🏠 Real Estate
+    </div>
+
+    <nav>
+
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+
+        <a href="{% url 'home' %}">
+            Search
+        </a>
+
+        {% if user.is_authenticated %}
+
+            <span class="welcome">
+                Welcome, {{ user.username }}
+            </span>
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="{% url 'profile' %}">
+                Profile
+            </a>
+
+            <a href="{% url 'my_properties' %}">
+                🏠 My Properties
+            </a>
+
+            <a href="{% url 'add_property' %}">
+                ➕ Add Property
+            </a>
+
+            <a href="{% url 'favorites' %}">
+                ❤️ Favorites
+            </a>
+
+            <a href="{% url 'logout' %}">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+            <a href="{% url 'register' %}">
+                Register
+            </a>
+
+        {% endif %}
+
+        <a href="/admin/" class="admin-btn">
+            Admin
+        </a>
+
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <div class="title">
+
+        <h2>
+            Available Properties
+        </h2>
+
+        <p>
+            Find your perfect property
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH FORM -->
+
+    <form method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by property or location..."
+            value="{{ search }}"
+        >
+
+        <select name="purpose">
+
+            <option value="">
+                Buy or Rent
+            </option>
+
+            <option value="Buy"
+                {% if selected_purpose == "Buy" %}
+                    selected
+                {% endif %}>
+                Buy
+            </option>
+
+            <option value="Rent"
+                {% if selected_purpose == "Rent" %}
+                    selected
+                {% endif %}>
+                Rent
+            </option>
+
+        </select>
+
+
+        <select name="property_type">
+
+            <option value="">
+                Property Type
+            </option>
+
+            <option value="House"
+                {% if selected_type == "House" %}
+                    selected
+                {% endif %}>
+                House
+            </option>
+
+            <option value="Apartment"
+                {% if selected_type == "Apartment" %}
+                    selected
+                {% endif %}>
+                Apartment
+            </option>
+
+            <option value="Villa"
+                {% if selected_type == "Villa" %}
+                    selected
+                {% endif %}>
+                Villa
+            </option>
+
+            <option value="Plot"
+                {% if selected_type == "Plot" %}
+                    selected
+                {% endif %}>
+                Plot
+            </option>
+
+            <option value="Commercial"
+                {% if selected_type == "Commercial" %}
+                    selected
+                {% endif %}>
+                Commercial
+            </option>
+
+        </select>
+
+
+        <input
+            type="number"
+            name="max_price"
+            placeholder="Maximum Price"
+            value="{{ max_price }}"
+        >
+
+
+        <button type="submit">
+            Search
+        </button>
+
+
+        <a href="{% url 'home' %}" class="reset-btn">
+            Reset
+        </a>
+
+    </form>
+
+
+    {% if properties %}
+
+        <div class="property-grid">
+
+            {% for property in properties %}
+
+                <a
+                    href="{% url 'property_detail' property.id %}"
+                    class="property-link"
+                >
+
+                    <div class="property-card">
+
+                        {% if property.image %}
+
+                            <img
+                                src="{{ property.image.url }}"
+                                alt="{{ property.name }}"
+                                class="property-image"
+                            >
+
+                        {% else %}
+
+                            <div class="no-image">
+                                No Image Available
+                            </div>
+
+                        {% endif %}
+
+
+                        <div class="property-info">
+
+                            <h3>
+                                {{ property.name }}
+                            </h3>
+
+
+                            <p class="location">
+                                📍 {{ property.location }}
+                            </p>
+
+
+                            <p class="price">
+                                ₹ {{ property.price }}
+                            </p>
+
+
+                            <div class="details">
+
+                                <span>
+                                    🛏 {{ property.bedrooms }} Beds
+                                </span>
+
+                                <span>
+                                    🚿 {{ property.bathrooms }} Baths
+                                </span>
+
+                                <span>
+                                    📐 {{ property.area }} sq.ft
+                                </span>
+
+                            </div>
+
+
+                            <span class="badge">
+                                {{ property.property_type }}
+                            </span>
+
+
+                            <span class="badge">
+                                {{ property.purpose }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>
+                No properties available
+            </h2>
+
+            <p>
+                Please add a property from the Admin panel.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
