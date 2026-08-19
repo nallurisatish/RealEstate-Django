@@ -106,7 +106,6 @@ DATABASES = {
     )
 }
 
-
 # --------------------------------------------------
 # Password validation
 # --------------------------------------------------
@@ -163,13 +162,14 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # WhiteNoise compressed static files
 STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+
     'staticfiles': {
-        'BACKEND': (
-            'whitenoise.storage.CompressedManifestStaticFilesStorage'
-        ),
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
     },
 }
-
 
 # --------------------------------------------------
 # Media Files
