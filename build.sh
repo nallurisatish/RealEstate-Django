@@ -27,6 +27,6 @@ else:
 PY
 
 echo "Importing property data..."
-python manage.py loaddata data.json
+python manage.py loaddata properties_data.json
 
 echo "Build completed successfully."
